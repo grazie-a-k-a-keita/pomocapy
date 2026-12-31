@@ -8,18 +8,16 @@ For a bug or an idea, [open an issue](https://github.com/grazie-a-k-a-keita/pomo
 
 ## Run from source
 
-You need:
+You need a Mac with Apple silicon and the Xcode Command Line Tools (`xcode-select --install`). Get the other tools in one of two ways:
 
-- A Mac with Apple silicon
-- Xcode Command Line Tools (`xcode-select --install`)
-- [Nix](https://nixos.org/download/) with flakes enabled
+- **Install them yourself.** You need Node.js 22.12 or later, pnpm 10, and [Rust](https://rustup.rs/) 1.92 or later.
+- **Use [Nix](https://nixos.org/download/) with flakes enabled.** Run `nix develop` in the repository to get the same versions as CI. If you use [direnv](https://direnv.net/), run `direnv allow` once instead.
 
-Nix provides Node.js, pnpm, and Rust. If you use [direnv](https://direnv.net/), run `direnv allow` instead of `nix develop`.
+Then start the app:
 
 ```bash
 git clone https://github.com/grazie-a-k-a-keita/pomocapy.git
 cd pomocapy
-nix develop
 pnpm install
 pnpm tauri dev
 ```
@@ -33,14 +31,15 @@ pnpm tauri dev
 | `index.html`, `src/` | The contents of the popup |
 | `scripts/capybara.mjs` | The capybara, drawn once for the icons and the README |
 
-Do not edit the image files. Edit the scripts, and then run `node scripts/generate-icons.mjs` for the icons and `node scripts/generate-demo.mjs` for the README picture.
+Do not edit the image files. Edit the scripts, and then run `node scripts/generate-icons.mjs` for the icons and `node scripts/generate-demo.mjs` for the README picture. The icon script also needs `rsvg-convert`, which Nix provides. Without Nix, run `brew install librsvg`.
 
 ## Send a pull request
 
 1. Create a branch from `main`.
 2. Make your change. Add a test if you change the timer rules.
-3. Run `pnpm check`. CI runs the same command.
-4. Open a pull request.
+3. Run `pnpm format` to format the code.
+4. Run `pnpm check`. CI runs the same command, and it fails if the code is not formatted.
+5. Open a pull request.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), such as `feat: ...` or `fix: ...`.
 

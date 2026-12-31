@@ -8,18 +8,16 @@ pomocapyに興味を持っていただき、ありがとうございます。Iss
 
 ## ソースコードから動かす
 
-必要なものは次のとおりです。
+Apple siliconのMacと、Xcode Command Line Tools（`xcode-select --install`）が必要です。ほかの道具は、次のどちらかの方法で用意します。
 
-- Apple siliconのMac
-- Xcode Command Line Tools（`xcode-select --install`）
-- flakesを有効にした [Nix](https://nixos.org/download/)
+- **自分でインストールする。** Node.js 22.12以降、pnpm 10、[Rust](https://rustup.rs/) 1.92以降が必要です。
+- **flakesを有効にした [Nix](https://nixos.org/download/) を使う。** リポジトリの中で `nix develop` を実行すると、CIと同じバージョンがそろいます。[direnv](https://direnv.net/) を使っている場合は、代わりに `direnv allow` を1回実行します。
 
-Node.js、pnpm、RustはNixが用意します。[direnv](https://direnv.net/) を使っている場合は、`nix develop` の代わりに `direnv allow` を実行してください。
+次のコマンドでアプリを起動します。
 
 ```bash
 git clone https://github.com/grazie-a-k-a-keita/pomocapy.git
 cd pomocapy
-nix develop
 pnpm install
 pnpm tauri dev
 ```
@@ -33,14 +31,15 @@ pnpm tauri dev
 | `index.html`、`src/` | ポップアップの中身 |
 | `scripts/capybara.mjs` | カピバラの絵。アイコンとREADMEの両方で使う |
 
-画像ファイルは直接編集しないでください。スクリプトを編集してから、アイコンは `node scripts/generate-icons.mjs`、READMEの画像は `node scripts/generate-demo.mjs` で作り直します。
+画像ファイルは直接編集しないでください。スクリプトを編集してから、アイコンは `node scripts/generate-icons.mjs`、READMEの画像は `node scripts/generate-demo.mjs` で作り直します。アイコンのスクリプトには `rsvg-convert` も必要です。Nixには含まれています。Nixを使わない場合は、`brew install librsvg` で入れてください。
 
 ## プルリクエストを送る
 
 1. `main` からブランチを作ります。
 2. 変更を加えます。タイマーのルールを変えるときは、テストを追加します。
-3. `pnpm check` を実行します。CIでも同じコマンドを実行します。
-4. プルリクエストを作成します。
+3. `pnpm format` を実行して、コードの形式を整えます。
+4. `pnpm check` を実行します。CIでも同じコマンドを実行し、形式が整っていないと失敗します。
+5. プルリクエストを作成します。
 
 コミットメッセージは、`feat: ...` や `fix: ...` のように [Conventional Commits](https://www.conventionalcommits.org/ja/) の形式で書きます。
 
