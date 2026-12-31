@@ -11,16 +11,10 @@ pomocapy lives in the macOS menu bar. No Dock icon, no main window: just the tim
 
 ### Features
 
-- 25-minute countdown in the menu bar
-- Popup in the center of the screen when time is up
-
-### Roadmap
-
-- [ ] Close the popup with Esc
-- [ ] Start, stop, and quit from the menu bar
-- [ ] 5-minute break timer
-- [ ] Global keyboard shortcut
-- [ ] A capybara in the menu bar
+- 25-minute work and 5-minute break timers that repeat automatically
+- A capybara in the menu bar that walks while you work and sleeps during breaks
+- Left-click the capybara to start or pause, right-click to start over or quit
+- Popup in the center of the screen when work or a break ends (press Esc to close it)
 
 ### Development
 
@@ -44,7 +38,7 @@ pnpm install
 pnpm tauri dev
 ```
 
-The timer starts as soon as the app launches. Press `Ctrl+C` in the terminal to quit.
+The timer waits at `25:00` when the app launches. Left-click it in the menu bar to start.
 
 ### Contributing
 
