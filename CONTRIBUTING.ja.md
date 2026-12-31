@@ -24,12 +24,12 @@ pnpm tauri dev
 
 ## ファイルの場所
 
-| パス | 内容 |
-| --- | --- |
-| `src-tauri/src/timer.rs` | タイマーのルールとテスト |
-| `src-tauri/src/main.rs` | メニューバーの表示とポップアップのウィンドウ |
-| `index.html`、`src/` | ポップアップの中身 |
-| `scripts/capybara.mjs` | カピバラの絵。アイコンとREADMEの両方で使う |
+| パス                     | 内容                                         |
+| ------------------------ | -------------------------------------------- |
+| `src-tauri/src/timer.rs` | タイマーのルールとテスト                     |
+| `src-tauri/src/main.rs`  | メニューバーの表示とポップアップのウィンドウ |
+| `index.html`、`src/`     | ポップアップの中身                           |
+| `scripts/capybara.mjs`   | カピバラの絵。アイコンとREADMEの両方で使う   |
 
 画像ファイルは直接編集しないでください。スクリプトを編集してから、アイコンは `node scripts/generate-icons.mjs`、READMEの画像は `node scripts/generate-demo.mjs` で作り直します。アイコンのスクリプトには `rsvg-convert` も必要です。Nixには含まれています。Nixを使わない場合は、`brew install librsvg` で入れてください。
 
@@ -48,10 +48,10 @@ pnpm tauri dev
 1. ブランチを作ります。`src-tauri/Cargo.toml` の `version` を変えてから、`src-tauri` で `cargo update --workspace` を実行します。
 2. 変更された2つのファイルでプルリクエストを作成し、マージします。
 
-	マージするとReleaseワークフローが始まり、アプリのビルド、コミットへのタグ付け、リリースの公開を行います。バージョンを変えないマージでは、何も公開されません。
+   マージするとReleaseワークフローが始まり、アプリのビルド、コミットへのタグ付け、リリースの公開を行います。バージョンを変えないマージでは、何も公開されません。
 
 3. Homebrewのformulaは、1日以内に自動で更新されます。すぐに更新するときは、次のコマンドを実行します。
 
-	```bash
-	gh workflow run update.yml --repo grazie-a-k-a-keita/homebrew-tap
-	```
+   ```bash
+   gh workflow run update.yml --repo grazie-a-k-a-keita/homebrew-tap
+   ```

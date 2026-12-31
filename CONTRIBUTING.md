@@ -24,12 +24,12 @@ pnpm tauri dev
 
 ## Find your way around
 
-| Path | Contents |
-| --- | --- |
-| `src-tauri/src/timer.rs` | The timer rules and their tests |
-| `src-tauri/src/main.rs` | The menu bar item and the popup window |
-| `index.html`, `src/` | The contents of the popup |
-| `scripts/capybara.mjs` | The capybara, drawn once for the icons and the README |
+| Path                     | Contents                                              |
+| ------------------------ | ----------------------------------------------------- |
+| `src-tauri/src/timer.rs` | The timer rules and their tests                       |
+| `src-tauri/src/main.rs`  | The menu bar item and the popup window                |
+| `index.html`, `src/`     | The contents of the popup                             |
+| `scripts/capybara.mjs`   | The capybara, drawn once for the icons and the README |
 
 Do not edit the image files. Edit the scripts, and then run `node scripts/generate-icons.mjs` for the icons and `node scripts/generate-demo.mjs` for the README picture. The icon script also needs `rsvg-convert`, which Nix provides. Without Nix, run `brew install librsvg`.
 
@@ -48,10 +48,10 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 1. Create a branch. Change `version` in `src-tauri/Cargo.toml`, and then run `cargo update --workspace` in `src-tauri`.
 2. Open a pull request with both changed files, and merge it.
 
-	The merge starts the Release workflow. It builds the app, tags the commit, and publishes the release. A merge that keeps the version publishes nothing.
+   The merge starts the Release workflow. It builds the app, tags the commit, and publishes the release. A merge that keeps the version publishes nothing.
 
 3. The Homebrew formula updates itself within a day. To update it now, run:
 
-	```bash
-	gh workflow run update.yml --repo grazie-a-k-a-keita/homebrew-tap
-	```
+   ```bash
+   gh workflow run update.yml --repo grazie-a-k-a-keita/homebrew-tap
+   ```

@@ -53,11 +53,11 @@ You do steps 3 and 4 once for each version you download.
 
 The timer waits at `25:00` when the app starts.
 
-| Action | Result |
-| --- | --- |
-| Left-click the capybara | Start or pause |
+| Action                   | Result                              |
+| ------------------------ | ----------------------------------- |
+| Left-click the capybara  | Start or pause                      |
 | Right-click the capybara | Open the menu to start over or quit |
-| Press Esc in the popup | Close the popup |
+| Press Esc in the popup   | Close the popup                     |
 
 ### Contributing
 
