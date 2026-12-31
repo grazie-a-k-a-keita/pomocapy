@@ -18,21 +18,18 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.version.outputs.tag }}
-      released: ${{ steps.version.outputs.released }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=v$(sed -n 's/^version = "\(.*\)"$/\1/p' src-tauri/Cargo.toml)
-          if gh release view "$tag" > /dev/null; then released=true; else released=false; fi
+          tag=$(scripts/release-tag.sh)
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          echo "released=$released" >> "$GITHUB_OUTPUT"
 
   release:
     needs: version
-    if: needs.version.outputs.released == 'false'
+    if: needs.version.outputs.tag != ''
     runs-on: macos-latest
     timeout-minutes: 45
     permissions:
