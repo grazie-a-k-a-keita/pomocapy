@@ -14,11 +14,14 @@
     {
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
-          # フロントエンド
+          # Frontend
           nodejs_22
           pnpm_10
 
-          # Rust（Tauri 本体）
+          # Icon generation (SVG to PNG)
+          librsvg
+
+          # Rust (Tauri)
           rustc
           cargo
           clippy
@@ -26,7 +29,7 @@
           rust-analyzer
         ];
 
-        # rust-analyzer が標準ライブラリの定義を参照するために必要
+        # Lets rust-analyzer find the standard library sources
         RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
 
         shellHook = ''
