@@ -1,20 +1,22 @@
 {
-  "name": "pomocapy",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "tauri": "tauri"
-  },
-  "dependencies": {
-    "@tauri-apps/api": "^2"
-  },
-  "devDependencies": {
-    "@tauri-apps/cli": "^2",
-    "typescript": "~6.0.3",
-    "vite": "^8.0.16"
-  }
+	"name": "pomocapy",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc && vite build",
+		"format": "prettier --write . && cd src-tauri && cargo fmt",
+		"check": "prettier --check . && pnpm build && cd src-tauri && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked",
+		"preview": "vite preview",
+		"tauri": "tauri"
+	},
+	"dependencies": {
+		"@tauri-apps/api": "^2"
+	},
+	"devDependencies": {
+		"@tauri-apps/cli": "^2",
+		"prettier": "^3.10.3",
+		"typescript": "~6.0.3",
+		"vite": "^8.0.16"
+	}
 }

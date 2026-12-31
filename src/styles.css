@@ -1,108 +1,108 @@
 :root {
-  color-scheme: light dark;
-  --background: #ffffff;
-  --text: #1d1d1f;
-  --muted: #86868b;
-  --line: #e8e8ed;
+	color-scheme: light dark;
+	--background: #ffffff;
+	--text: #1d1d1f;
+	--muted: #86868b;
+	--line: #e8e8ed;
 
-  font-family: system-ui, sans-serif;
-  color: var(--text);
-  background-color: var(--background);
+	font-family: system-ui, sans-serif;
+	color: var(--text);
+	background-color: var(--background);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1c1c1e;
-    --text: #f5f5f7;
-    --muted: #98989d;
-    --line: #3a3a3c;
-  }
+	:root {
+		--background: #1c1c1e;
+		--text: #f5f5f7;
+		--muted: #98989d;
+		--line: #3a3a3c;
+	}
 
-  img {
-    filter: invert(1);
-  }
+	img {
+		filter: invert(1);
+	}
 }
 
 body {
-  margin: 0;
-  overflow: hidden;
-  cursor: default;
-  user-select: none;
-  -webkit-user-select: none;
+	margin: 0;
+	overflow: hidden;
+	cursor: default;
+	user-select: none;
+	-webkit-user-select: none;
 }
 
 main {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
 }
 
-main:not([data-phase="break"]) .break,
-main:not([data-phase="work"]) .work {
-  display: none;
+main:not([data-phase='break']) .break,
+main:not([data-phase='work']) .work {
+	display: none;
 }
 
 .timer {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 160px;
-  height: 160px;
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 160px;
+	height: 160px;
 }
 
 .ring {
-  position: absolute;
-  inset: 0;
-  transform: rotate(-90deg);
-  fill: none;
-  stroke-width: 5;
+	position: absolute;
+	inset: 0;
+	transform: rotate(-90deg);
+	fill: none;
+	stroke-width: 5;
 }
 
 .track {
-  stroke: var(--line);
+	stroke: var(--line);
 }
 
 .progress {
-  stroke: var(--text);
-  stroke-linecap: round;
-  stroke-dasharray: var(--ratio, 1) 1;
-  transition: stroke-dasharray 1s linear;
+	stroke: var(--text);
+	stroke-linecap: round;
+	stroke-dasharray: var(--ratio, 1) 1;
+	transition: stroke-dasharray 1s linear;
 }
 
 img {
-  width: 96px;
+	width: 96px;
 }
 
 h1,
 p {
-  margin: 0;
+	margin: 0;
 }
 
 h1 {
-  margin-top: 24px;
-  font-size: 20px;
-  font-weight: 600;
+	margin-top: 24px;
+	font-size: 20px;
+	font-weight: 600;
 }
 
 #remaining {
-  margin-top: 4px;
-  font-size: 40px;
-  font-weight: 300;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
+	margin-top: 4px;
+	font-size: 40px;
+	font-weight: 300;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
 }
 
 .hint {
-  margin-top: 16px;
-  font-size: 12px;
-  color: var(--muted);
+	margin-top: 16px;
+	font-size: 12px;
+	color: var(--muted);
 }
 
 kbd {
-  padding: 2px 6px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  font: inherit;
+	padding: 2px 6px;
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	font: inherit;
 }
