@@ -1,10 +1,4 @@
-<div align="center">
-
-<img src="src-tauri/icons/128x128@2x.png" width="128" alt="">
-
-# pomocapy
-
-ポモドーロが続かない人のための、ポモドーロタイマーです。
+## pomocapy
 
 [![CI](https://github.com/grazie-a-k-a-keita/pomocapy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/grazie-a-k-a-keita/pomocapy/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/grazie-a-k-a-keita/pomocapy)](https://github.com/grazie-a-k-a-keita/pomocapy/releases/latest)
@@ -12,23 +6,23 @@
 
 [English](README.md) | 日本語
 
-<img src="docs/demo.svg" width="800" alt="Macの画面。メニューバーのカピバラをクリックすると、25:00から減っていく時間の横でカピバラが歩きます。時間になると休憩を知らせるポップアップが出て、カピバラが眠ります。">
+ポモドーロが続かない人のための、ポモドーロタイマーです。
 
-</div>
+<img src="docs/demo.svg" width="800" alt="Macの画面。メニューバーのカピバラをクリックすると、25:00から減っていく時間の横でカピバラが歩きます。時間になると休憩を知らせるポップアップが出て、カピバラが眠ります。">
 
 pomocapyはmacOSのメニューバーに常駐します。Dockのアイコンもメインウィンドウもありません。あるのは残り時間の表示と、休憩の時間を知らせるポップアップだけです。
 
-## 機能
+### 機能
 
 - 25分の作業と5分の休憩を自動で繰り返すタイマー
 - 作業中は歩き、休憩中は眠る、メニューバーのカピバラ
 - 作業や休憩が終わると画面の中央に出るポップアップ
 
-## インストール
+### インストール
 
 Apple siliconのMacと、macOS 14以降が必要です。
 
-### Homebrew
+#### Homebrew
 
 ```bash
 brew install grazie-a-k-a-keita/tap/pomocapy
@@ -46,7 +40,7 @@ pomocapy
 ln -s "$(brew --prefix)/opt/pomocapy/pomocapy.app" /Applications/
 ```
 
-### DMG
+#### DMG
 
 1. [最新のリリース](https://github.com/grazie-a-k-a-keita/pomocapy/releases/latest)から `pomocapy.dmg` をダウンロードします。
 2. 開いて、pomocapyを **Applications** にドラッグします。
@@ -55,7 +49,7 @@ ln -s "$(brew --prefix)/opt/pomocapy/pomocapy.app" /Applications/
 
 手順3と4は、ダウンロードしたバージョンごとに1回だけ必要です。
 
-## 使い方
+### 使い方
 
 アプリを起動すると、タイマーは `25:00` で待機します。
 
@@ -65,10 +59,10 @@ ln -s "$(brew --prefix)/opt/pomocapy/pomocapy.app" /Applications/
 | カピバラを右クリック | 最初からやり直す、または終了するメニューを開く |
 | ポップアップでEscを押す | ポップアップを閉じる |
 
-## コントリビュート
+### コントリビュート
 
 バグ報告、アイデア、プルリクエストを歓迎します。ソースコードから動かす方法は [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) にあります。IssueやPRは日本語でも大丈夫です。
 
-## ライセンス
+### ライセンス
 
 [MIT](LICENSE)
