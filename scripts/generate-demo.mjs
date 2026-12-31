@@ -69,8 +69,16 @@ const loop = (frames, seconds) =>
 let masks = 0
 const own = (art) => art.replaceAll('inside', `inside-${masks++}`)
 
-const walk = (line) => loop([0, 1, 2, 3].map((i) => own(walking(i / 8, line))), 0.15)
-const rest = (line) => loop([0, 1, 2].map((i) => own(resting(i, line))), 0.8)
+const walk = (line) =>
+	loop(
+		[0, 1, 2, 3].map((i) => own(walking(i / 8, line))),
+		0.15,
+	)
+const rest = (line) =>
+	loop(
+		[0, 1, 2].map((i) => own(resting(i, line))),
+		0.8,
+	)
 
 const times = (from, to, attributes) =>
 	TIMES.map(([at, text], i) => [Math.max(at, from), Math.min(TIMES[i + 1]?.[0] ?? END, to), text])
