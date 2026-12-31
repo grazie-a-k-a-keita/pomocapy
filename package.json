@@ -1,11 +1,11 @@
 {
   "name": "pomocapy",
   "private": true,
-  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "check": "pnpm build && cd src-tauri && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked",
     "preview": "vite preview",
     "tauri": "tauri"
   },
