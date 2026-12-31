@@ -1,6 +1,9 @@
 use std::time::{Duration, Instant};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+use serde::Serialize;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
 pub enum Phase {
     Work,
     Break,
@@ -87,6 +90,11 @@ impl Timer {
             Clock::Paused { remaining } => remaining,
             Clock::Running { ends_at } => ends_at.saturating_duration_since(now),
         }
+    }
+
+    /// The share of time left. Uses whole seconds like the display, so it changes once a second.
+    pub fn remaining_ratio(&self, now: Instant) -> f64 {
+        round_up_to_seconds(self.remaining(now)) as f64 / self.phase.duration().as_secs() as f64
     }
 
     pub fn elapsed(&self, now: Instant) -> Duration {
@@ -211,6 +219,20 @@ mod tests {
 
         assert_eq!(timer.phase(), Phase::Work);
         assert_eq!(timer.remaining(start + WORK * 2), WORK);
+    }
+
+    #[test]
+    fn remaining_ratio_goes_from_one_to_zero_in_whole_seconds() {
+        let start = Instant::now();
+        let timer = started_at(start);
+
+        assert_eq!(timer.remaining_ratio(start), 1.0);
+        assert_eq!(timer.remaining_ratio(start + secs(750)), 0.5);
+        assert_eq!(
+            timer.remaining_ratio(start + secs(750) - Duration::from_millis(1)),
+            751.0 / 1500.0
+        );
+        assert_eq!(timer.remaining_ratio(start + WORK), 0.0);
     }
 
     #[test]

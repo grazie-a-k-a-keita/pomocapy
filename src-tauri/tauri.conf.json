@@ -13,8 +13,8 @@
 		"windows": [
 			{
 				"title": "pomocapy",
-				"width": 400,
-				"height": 200,
+				"width": 320,
+				"height": 360,
 				"visible": false,
 				"center": true,
 				"decorations": false,

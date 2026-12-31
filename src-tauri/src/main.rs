@@ -5,11 +5,13 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use objc2::MainThreadMarker;
-use objc2_app_kit::{NSFont, NSFontWeightRegular};
+use objc2_app_kit::{NSColor, NSFont, NSFontWeightRegular, NSWindow};
+use objc2_quartz_core::kCACornerCurveContinuous;
+use serde::Serialize;
 use tauri::image::Image;
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
-use tauri::{AppHandle, Manager, WebviewWindow, include_image};
+use tauri::{AppHandle, Emitter, Manager, WebviewWindow, include_image};
 
 use timer::{Phase, Timer};
 
@@ -28,6 +30,13 @@ static REST: [Image<'static>; 4] = [
 
 const UPDATE_INTERVAL: Duration = Duration::from_millis(50);
 
+#[derive(Clone, PartialEq, Serialize)]
+struct PopupContent {
+    phase: Phase,
+    remaining: String,
+    ratio: f64,
+}
+
 fn animation(phase: Phase) -> (&'static [Image<'static>], Duration) {
     match phase {
         Phase::Work => (&WALK, Duration::from_millis(150)),
@@ -37,7 +46,7 @@ fn animation(phase: Phase) -> (&'static [Image<'static>], Duration) {
 
 fn run_timer(app: &AppHandle, tray: &TrayIcon) {
     let state = app.state::<Mutex<Timer>>();
-    let mut drawn_title = None;
+    let mut drawn_content = None;
     let mut drawn_icon = None;
 
     loop {
@@ -52,10 +61,15 @@ fn run_timer(app: &AppHandle, tray: &TrayIcon) {
         };
 
         let phase = timer.phase();
-        let remaining = timer::format_remaining(timer.remaining(now));
-        if drawn_title.as_ref() != Some(&remaining) {
-            let _ = tray.set_title(Some(&remaining));
-            drawn_title = Some(remaining);
+        let content = PopupContent {
+            phase,
+            remaining: timer::format_remaining(timer.remaining(now)),
+            ratio: timer.remaining_ratio(now),
+        };
+        if drawn_content.as_ref() != Some(&content) {
+            let _ = tray.set_title(Some(&content.remaining));
+            let _ = app.emit("popup-content", &content);
+            drawn_content = Some(content);
         }
 
         let (frames, frame_time) = animation(phase);
@@ -66,6 +80,7 @@ fn run_timer(app: &AppHandle, tray: &TrayIcon) {
             drawn_icon = Some((phase, frame));
         }
 
+        // Show the popup after sending the new content, so the old content never appears.
         if switched {
             show_popup(app);
         }
@@ -88,6 +103,25 @@ fn use_fixed_width_digits(tray: &TrayIcon) -> tauri::Result<()> {
             button.setFont(Some(&font));
         }
     })
+}
+
+/// CSS alone leaves the square window background visible, so this rounds the window itself.
+/// Tauri's `transparent` option uses a private API, so this calls the public one directly.
+fn round_popup_corners(app: &AppHandle) -> tauri::Result<()> {
+    let popup = popup(app);
+    // SAFETY: Tauri created this window and keeps it until the app exits.
+    let window = unsafe { &*popup.ns_window()?.cast::<NSWindow>() };
+    window.setOpaque(false);
+    window.setBackgroundColor(Some(&NSColor::clearColor()));
+    if let Some(view) = window.contentView() {
+        view.setWantsLayer(true);
+        if let Some(layer) = view.layer() {
+            layer.setCornerRadius(24.0);
+            layer.setCornerCurve(unsafe { kCACornerCurveContinuous });
+            layer.setMasksToBounds(true);
+        }
+    }
+    Ok(())
 }
 
 fn popup(app: &AppHandle) -> WebviewWindow {
@@ -141,6 +175,7 @@ fn main() {
                 .build(app)?;
             use_fixed_width_digits(&tray)?;
             let handle = app.handle().clone();
+            round_popup_corners(&handle)?;
 
             thread::spawn(move || run_timer(&handle, &tray));
 
