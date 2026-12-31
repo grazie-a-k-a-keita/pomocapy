@@ -1,22 +1,23 @@
-import { invoke } from "@tauri-apps/api/core";
+import { listen } from '@tauri-apps/api/event'
+import { getCurrentWindow } from '@tauri-apps/api/window'
 
-let greetInputEl: HTMLInputElement | null;
-let greetMsgEl: HTMLElement | null;
-
-async function greet() {
-  if (greetMsgEl && greetInputEl) {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-    greetMsgEl.textContent = await invoke("greet", {
-      name: greetInputEl.value,
-    });
-  }
+type PopupContent = {
+	phase: 'work' | 'break'
+	remaining: string
+	ratio: number
 }
 
-window.addEventListener("DOMContentLoaded", () => {
-  greetInputEl = document.querySelector("#greet-input");
-  greetMsgEl = document.querySelector("#greet-msg");
-  document.querySelector("#greet-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    greet();
-  });
-});
+const main = document.querySelector('main')!
+const remaining = document.querySelector('#remaining')!
+
+listen<PopupContent>('popup-content', ({ payload }) => {
+	main.dataset.phase = payload.phase
+	main.style.setProperty('--ratio', String(payload.ratio))
+	remaining.textContent = payload.remaining
+})
+
+window.addEventListener('keydown', async (event) => {
+	if (event.key === 'Escape') {
+		await getCurrentWindow().hide()
+	}
+})
